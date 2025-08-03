@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Weather App</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Language Switch -->
+  <select id="languageSelect" onchange="setLanguage(this.value)">
+    <option value="en">🌐 English</option>
+    <option value="de">🇩🇪 Deutsch</option>
+    <option value="fr">🇫🇷 Français</option>
+    <option value="ar">🇸🇦 العربية</option>
+  </select>
+
+  <!-- Weather Layer Selector -->
+  <select id="layerSelect" onchange="updateWeatherLayer(this.value)">
+    <option value="temp_new">🌡️ Temperature</option>
+    <option value="clouds_new">☁️ Clouds</option>
+    <option value="precipitation_new">🌧️ Precipitation</option>
+  </select>
+
+  <div class="container">
+    <h1 data-text="title">🌤️ Live Weather</h1>
+
+    <!-- Search input -->
+    <input type="text" id="cityInput" placeholder="Enter a city, ZIP or lat,lon..." oninput="getSuggestions()">
+    <div id="suggestions"></div>
+
+    <!-- Location + Save -->
+    <div class="action-buttons">
+      <button onclick="useMyLocation()">📍 My Location</button>
+      <button onclick="saveFavorite()">⭐ Save</button>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader" style="display:none;"></div>
+
+    <!-- Results -->
+    <div id="weatherResult"></div>
+    <div id="localTime"></div>
+    <div id="alertsSection"></div>
+
+    <!-- Forecast -->
+    <div id="forecast">
+      <h3 data-text="forecastTitle">3-Day Forecast</h3>
+      <div id="forecastCards" class="forecast-cards"></div>
+    </div>
+
+    <!-- Map -->
+    <div id="weatherMap">
+      <div id="mapOverlay">🌡️ Temperature Layer</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

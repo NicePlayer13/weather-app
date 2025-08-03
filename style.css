@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --city-bg: none;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #ffffff;
+  margin: 0;
+  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--city-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(10px);
+  z-index: -1;
+  opacity: 0.7;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  margin-top: 2rem;
+  animation: fadeIn 0.6s ease-in-out;
+  transition: border 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.loader {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin: 1rem auto;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+input {
+  width: 90%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 1rem;
+  outline: none;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: white;
+  color: #0072ff;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin: 5px;
+}
+
+button:hover {
+  background: #eee;
+}
+
+select {
+  margin: 1rem auto;
+  padding: 10px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  background-color: white;
+  color: #0072ff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: block;
+}
+
+#suggestions {
+  background-color: white;
+  color: black;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  text-align: left;
+  position: relative;
+  z-index: 10;
+  margin-bottom: 1rem;
+}
+
+.suggestion {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.suggestion:hover,
+.suggestion.active {
+  background-color: #0072ff;
+  color: white;
+}
+
+#weatherResult {
+  margin-bottom: 1rem;
+}
+
+#localTime {
+  font-size: 14px;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+#alertsSection {
+  margin-bottom: 1rem;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 10px;
+  background-color: rgba(255, 100, 100, 0.3);
+  border-radius: 8px;
+  display: none;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+#forecast {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.forecast-cards {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.forecast-card {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+  width: 100px;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: slideUp 0.4s ease forwards;
+}
+
+.forecast-card:nth-child(1) { animation-delay: 0s; }
+.forecast-card:nth-child(2) { animation-delay: 0.1s; }
+.forecast-card:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#weatherMap {
+  display: none;
+  width: 100%;
+  height: 250px;
+  margin: 30px auto 0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+#mapOverlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(0,0,0,0.6);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 1000;
+  display: none;
+}
+
+/* Seasonal Themes */
+.season-winter .container {
+  border: 2px solid #a0d8ef;
+}
+.season-summer .container {
+  border: 2px solid #ffd700;
+}
+.season-autumn .container {
+  border: 2px solid #ff8c00;
+}
+.season-spring .container {
+  border: 2px solid #90ee90;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  input, select {
+    width: 100%;
+    font-size: 15px;
+  }
+
+  .forecast-card {
+    width: 90px;
+    font-size: 13px;
+  }
+}
